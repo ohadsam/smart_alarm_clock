@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Only the share/ folder of the cache is ever served: the copy of the installed APK AppSharer makes. -->
+<!-- Only share/ (the APK copy AppSharer makes) and migrate/ (the move-to-a-new-phone file) of the cache are ever served. -->
 <paths>
     <cache-path name="share" path="share/" />
+    <cache-path name="migrate" path="migrate/" />
 </paths>

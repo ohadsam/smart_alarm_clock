@@ -74,7 +74,7 @@ object TemplateJson {
         )
     }
 
-    private fun encodeAlarm(a: Alarm) = JSONObject().apply {
+    internal fun encodeAlarm(a: Alarm) = JSONObject().apply {
         put("name", a.name)
         put("hour", a.hour); put("minute", a.minute)
         a.specificDateTime?.let { put("specificDateTime", it) }
@@ -103,7 +103,7 @@ object TemplateJson {
         put("crescendoStepSeconds", a.crescendoStepSeconds); put("crescendoStepPercent", a.crescendoStepPercent)
     }
 
-    private fun decodeAlarm(o: JSONObject): Alarm {
+    internal fun decodeAlarm(o: JSONObject): Alarm {
         val d = Alarm()
         val end = o.optJSONObject("recurrenceEnd")
         return Alarm(

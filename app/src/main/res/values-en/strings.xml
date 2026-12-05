@@ -29,4 +29,13 @@
     <string name="history">History</string>
     <string name="settings">Settings</string>
     <string name="controls">Global Controls</string>
+    <string name="migrate_title">Move to a new phone</string>
+    <string name="migrate_hint">Changing phones? On the old phone tap \"Send to the new phone\" and choose Bluetooth, Quick Share or WhatsApp. On the new phone install SmartRing, tap \"Receive from the old phone\" and pick the file. Your alarms and templates move. Custom sounds, history and device pairing do not. Nothing is sent unless you choose where.</string>
+    <string name="migrate_send">📲 Send to the new phone</string>
+    <string name="migrate_receive">📥 Receive from the old phone</string>
+    <string name="migrate_subject">SmartRing backup</string>
+    <string name="migrate_received">Received %1$d alarms and %2$d templates</string>
+    <string name="migrate_bad_file">This is not a SmartRing move file</string>
+    <string name="migrate_no_app">No app found to share with</string>
+    <string name="migrate_failed">Could not prepare the file</string>
 </resources>

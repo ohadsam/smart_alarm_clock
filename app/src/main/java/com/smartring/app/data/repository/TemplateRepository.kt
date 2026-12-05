@@ -55,6 +55,18 @@ class TemplateRepository @Inject constructor(@ApplicationContext private val ctx
         return result
     }
 
+    /** Adds the folders and templates of [incoming] that this phone does not have yet (by id); nothing existing changes. Returns how many templates were added. */
+    suspend fun importLibrary(incoming: TemplateLibrary): Int {
+        var added = 0
+        ctx.templateStore.edit { prefs ->
+            val cur = TemplateJson.decode(prefs[key])
+            val merged = TemplateOps.mergeImported(cur, incoming)
+            added = merged.templates.size - cur.templates.size
+            prefs[key] = TemplateJson.encode(merged)
+        }
+        return added
+    }
+
     private fun newId() = UUID.randomUUID().toString()
     private fun now() = System.currentTimeMillis()
 

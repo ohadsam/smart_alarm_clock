@@ -284,6 +284,9 @@ sync/
 * `presentation/templates/` — `TemplatesScreen` (ניהול), `TemplateDialogs` (שמירה כתבנית, בחירת תבנית).
   `AlarmEditViewModel` במצב תבנית (`TemplateMode`): "שמור" כותב לתבנית ולא לשעמור.
 
+## מעבר לטלפון חדש (v1.16.0)
+`migrate/`: `MigrationJson` (קובץ JSON אחד: שעמורים שמצלצלים בטלפון הזה + ספריית התבניות; משתמש ב-`TemplateJson.encodeAlarm/decodeAlarm`; צלילים מותאמים חוזרים ל-default; שעמורים נעולים/של ילד לא עוברים), `PhoneMigrator` (כותב ל-`cache/migrate/`, מקבל בלי כפילויות ומתזמן מחדש), `MigrateCard` (שליחה דרך גיליון השיתוף, קבלה דרך בורר הקבצים). `file_paths.xml` חושף גם `migrate/`.
+
 ## שיתוף האפליקציה (v1.14.0)
 `share/AppSharer.kt` + `ShareAppCard`: עותק טרי של `applicationInfo.sourceDir` ב-`cache/share/` (FileProvider), נבדק מול
 ה-`versionCode` המותקן. `res/xml/file_paths.xml` חושף רק את התיקייה הזו.

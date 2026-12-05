@@ -21,4 +21,13 @@
     <string name="history">היסטוריה</string>
     <string name="settings">הגדרות</string>
     <string name="controls">שליטה כללית</string>
+    <string name="migrate_title">מעבר לטלפון חדש</string>
+    <string name="migrate_hint">מחליפים טלפון? בטלפון הישן לוחצים \"שלח לטלפון החדש\" ובוחרים בלוטות, Quick Share או וואטסאפ. בטלפון החדש מתקינים את SmartRing, לוחצים \"קבל מהטלפון הישן\" ובוחרים את הקובץ. עוברים השעמורים והתבניות. צלילים מותאמים אישית, היסטוריה וצימוד מכשירים לא עוברים. שום דבר לא נשלח בלי שבחרת לאן.</string>
+    <string name="migrate_send">📲 שלח לטלפון החדש</string>
+    <string name="migrate_receive">📥 קבל מהטלפון הישן</string>
+    <string name="migrate_subject">גיבוי SmartRing</string>
+    <string name="migrate_received">התקבלו %1$d שעמורים ו-%2$d תבניות</string>
+    <string name="migrate_bad_file">זה לא קובץ מעבר של SmartRing</string>
+    <string name="migrate_no_app">לא נמצאה אפליקציה לשיתוף</string>
+    <string name="migrate_failed">לא ניתן להכין את הקובץ</string>
 </resources>

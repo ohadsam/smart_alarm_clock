@@ -330,6 +330,9 @@ fun SettingsScreen(
                     modifier          = Modifier.clickable(onClick = onOpenDevices),
                 )
             }
+            SettingsGroup(androidx.compose.ui.res.stringResource(com.smartring.app.R.string.migrate_title)) {
+                com.smartring.app.migrate.MigrateCard()
+            }
             SettingsGroup("שיתוף האפליקציה") {
                 com.smartring.app.share.ShareAppCard()
             }

@@ -1,5 +1,11 @@
 # SmartRing – Changelog
 
+## v1.16.0 (2026-12-05)
+
+### F88 – move to a new phone
+
+Settings -> "Move to a new phone". Old phone: "Send to the new phone" writes one JSON file (`cache/migrate/SmartRing-backup.json`, served by the FileProvider) and opens the system share sheet (Bluetooth, Quick Share, WhatsApp, Drive). New phone: "Receive from the old phone" picks the file; alarms already present (same name/time/days) are skipped, templates are merged by id, so receiving twice never doubles anything. Carried: the alarms that ring on this phone (with their on/off state) and the template library. Not carried, on purpose: history and logs, alarms locked by a parent phone or kept for a child (the pairing is redone), custom ringtone files (they come back as the default ringtone). Nothing is sent unless the person picks a target; no new permission. Code: `migrate/MigrationJson.kt` (format, tested), `migrate/PhoneMigrator.kt`, `migrate/MigrateCard.kt`, `TemplateOps.mergeImported`, `TemplateRepository.importLibrary`. Tests: `MigrationJsonTest`.
+
 ## v1.15.0 (2026-11-23)
 
 ### F87 – check for updates, download and install from inside the app; share a link

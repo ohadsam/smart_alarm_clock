@@ -136,6 +136,15 @@ sealed interface LibraryResult {
 }
 
 object TemplateOps {
+    /** [cur] plus whatever of [incoming] it lacks (by id), within the limits; a template whose folder did not fit goes to the top level. */
+    fun mergeImported(cur: TemplateLibrary, incoming: TemplateLibrary): TemplateLibrary {
+        val folders = (cur.folders + incoming.folders.filter { f -> cur.folders.none { it.id == f.id } }).take(TemplateLimits.MAX_FOLDERS)
+        val ids = folders.map { it.id }.toSet()
+        val fresh = incoming.templates.filter { t -> cur.templates.none { it.id == t.id } }
+            .map { if (it.folderId != null && it.folderId !in ids) it.copy(folderId = null) else it }
+        return TemplateLibrary(folders, (cur.templates + fresh).take(TemplateLimits.MAX_TEMPLATES))
+    }
+
 
     private fun cleanName(raw: String) = raw.trim().replace(Regex("\\s+"), " ").take(TemplateLimits.NAME_MAX_CHARS).trim()
 
